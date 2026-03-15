@@ -7,6 +7,35 @@
 
 ## Unreleased
 
+## 2026-03-14 - Dyno and Drag Testing
+
+### Reason
+- To finalize tuning for race car time!
+- NOTE! This happened very quickly, so the changelog will not be complete. This was my best effort.
+
+### Change
+- There were numerous changes, too many to list, but I'll try
+- KFZW and KFZW2 to adjust ignition map and ignition map when cam timing is active - set to prevent knock
+- KLFDRAPP - Locked this table to force wastegate duty cycle to follow prescribed limits
+- CWMDAPP = 8 - Set this value to this variable to force the ECU to follow prescribed WGDC limits established in KFLDRAPP
+-- I know, I know... this was necessary due to time constratints and will likely produce a bit of a lazy boost response, but hey, it works well enough! :-)
+- LAMFA - Adjusted on dyno to reduce AFR through the 3,400 to 4,200 RPM band to reduce AFR spikes that we were encountering (LAMBDA = .7891 in this band)
+- LDRXN bumped up a bit in the lower end to prevent sluggish response - throttle plate was closing to keep actual load following requested load at low RPM which is sad
+- KFNWSE - Guess what? Adjusting this table like the Audi TT makes more power! We tested it on the dyno, and it works.
+-- We set this whole block to 18 (effectively eliminating the timing change) and we saw a general drop in power indicating that we are better off using this
+-- We considered setting the whole block to -4 (effectively turning it on all the time) but we reconsidered after worrying that pistons might start contacting valves at high RPM
+- KFMIRL - Adjusted this to match exactly what I had finalized in the January tune, which appeared to be the right move
+-- Doing this effectively kept the throttle plate open when I demanded it
+- KFMIRL - Axis adjusted to include a 6,720 RPM band instead of the stock band which was considerably lower (perhaps I should consider moving this to 7,000)
+- grayjay found the PID log value memory locations for the ME7.5! (Way to go grayjay!) I edited the ECU file, then generated a config file for the ME7 Logger and ran the car at the drag strip on 3/14/2026 logging those values. (Thanks for all your work on this!)
+
+### Result
+- With CWMDAPP = 8, this locks the WGDC. I may change this behavior later on, especially now that we can log the PID values, but it's working really well for now.
+-- This is open-loop boost, I believe? Anyway, the car seems happy and we landed on 255 horsepower at the wheels, and since I fixed the high RPM throttle closure problems today, that number could be a little higher.
+- KFNWSE - Setting this to match the Audi TT bumped power and torque. It was a good move. I don't have the dyno charts available to show it, but we decided it was best.
+- Bumping KFMIRL up and adjusting the axis value seemed to do the trick for getting the throttle to stay open for us.
+- The final binary to use here is 8E0909518AK_Race_Mode_Drag_Strip_3.bin. I am likely going to publish this binary back to trunk and eliminate all the others from trunk. Gandalf branch is where this development was done, and so that is where all the binaries we created will live for the sake of documentation.
+
 ## 2026-02-12 - Linearization work Copied
 
 ### Reason
@@ -173,3 +202,6 @@
 
 ### Result
 - 108 -> 2474 MLHFM did not run the car at all. This was the original output of the calculator. I measured the pipes again, and I think I came up with a better measurement.
+
+
+KFLAMKRL - sset to 10.80 to target rich target under knock (Undid this. bad.)
