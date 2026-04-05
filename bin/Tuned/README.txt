@@ -1,1 +1,0 @@
-This directory has a bunch of files that were created in pretty rapid succession on the dyno, and then a few that were created later at the drag strip. They all work, and some better than others, but none of them are running on the car right now. I might rename this directory at some point (and you won't know it because I don't call out the directory name in this README!).
