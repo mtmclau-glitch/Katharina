@@ -1,0 +1,1 @@
+This binary was made prior to the total reset that we did on tuning. It works, and pretty well, but it's got some flaws. It shouldn't pull power though.
